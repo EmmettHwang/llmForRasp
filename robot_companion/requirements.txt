@@ -1,0 +1,38 @@
+# ============================================================
+# requirements.txt
+# 로봇 대화 시스템 의존성 패키지
+# 설치: pip install -r requirements.txt
+# ============================================================
+
+# ── LLM (Gemma 4 - llama.cpp Python 바인딩) ───────────────
+# OpenBLAS 가속 빌드 권장 (install.sh에서 자동 처리)
+# pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.2.90
+
+# ── STT (faster-whisper - CPU int8 최적화) ────────────────
+faster-whisper>=1.0.0
+
+# ── 마이크 입력 ───────────────────────────────────────────
+PyAudio>=0.2.14
+
+# ── TTS (한국어 음성 합성) ────────────────────────────────
+edge-tts>=6.1.0          # 온라인 한국어 TTS (권장: 자연스러운 음성)
+pyttsx3>=2.90            # 오프라인 TTS 폴백
+
+# ── 오디오 재생 ───────────────────────────────────────────
+pygame>=2.5.0            # mp3 재생 폴백용 (mpg123 없을 때)
+
+# ── 시리얼 통신 (PySerial - 로봇 하드웨어 제어) ──────────
+pyserial>=3.5
+
+# ── 기본 유틸리티 ─────────────────────────────────────────
+numpy>=1.24.0            # faster-whisper 의존성
+requests>=2.31.0         # 네트워크 요청 (선택)
+
+# ── 개발/테스트용 (선택) ──────────────────────────────────
+# pytest>=7.0.0
+# pytest-timeout>=2.0.0
+
+# ── ROS2 (별도 설치 필요 - pip으로 설치 불가) ────────────
+# sudo apt install python3-rclpy ros-humble-std-msgs
+# source /opt/ros/humble/setup.bash
